@@ -1,395 +1,484 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
     <title>Cyber Shield</title>
+
     <link rel="stylesheet"
-            href="{{ url_for('static', filename='style.css') }}">
-            <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 </head>
 
 <body>
+
+    <div id="loader">
+
+        <h1>Initializing Cyber Shield...</h1>
+
+    </div>
+
     <div class="background-animation"></div>
+
+    <!-- Navbar -->
     <nav>
-   <h1>
-    <i class="fa-solid fa-shield-halved"></i>
-    Cyber Shield
-</h1>
 
-    <ul>
-        <li><a href="#">Home</a></li>
+        <h1>
 
-        <li>
-            <a href="#password-section">
-                Password Checker
-            </a>
-        </li>
+            <i class="fa-solid fa-shield-halved"></i>
 
-        <li>
-            <a href="#url-section">
-                URL Detector
-            </a>
-        </li>
+            Cyber Shield
 
-        <li>
-            <a href="#tips-section">
-                Security Tips
-            </a>
-        </li>
+        </h1>
 
-        <li>
-            <a href="#awareness-section">
-                Awareness
-            </a>
-        </li>
-        <li>
-             <a href="/login">
-               Phishing Demo
-             </a>
-        </li>  
-    </ul>
-</nav>
-<section class="dashboard">
+        <ul>
 
-    <div class="card">
-        <h2 id="attackCount">1250</h2>
-        <p>Blocked Attacks</p>
-    </div>
+            <li>
+                <a href="#">Home</a>
+            </li>
 
-    <div class="card">
-        <h2>98%</h2>
-        <p>System Security</p>
-    </div>
+            <li>
+                <a href="#password-section">
+                    Password Checker
+                </a>
+            </li>
 
-    <div class="card">
-        <h2 id="time"></h2>
-        <p>Current Time</p>
-    </div>
+            <li>
+                <a href="#url-section">
+                    URL Detector
+                </a>
+            </li>
 
-</section>
-<section class="box">
+            <li>
+                <a href="#tips-section">
+                    Security Tips
+                </a>
+            </li>
 
-    <h2>Live Cyber Attack Statistics</h2>
+            <li>
+                <a href="#awareness-section">
+                    Awareness
+                </a>
+            </li>
 
-    <div style="width:100%; max-width:900px; margin:auto;">
+            <li>
+                <a href="/login">
+                    Phishing Demo
+                </a>
+            </li>
 
-        <canvas id="myChart"></canvas>
+        </ul>
 
-    </div>
+    </nav>
 
-</section>
-<section class="box">
+    <!-- Dashboard -->
+    <section class="dashboard">
 
-    <h2>Threat Monitoring</h2>
+        <div class="card">
 
-    <h3 id="threatLevel">
-        Threat Level: Low
-    </h3>
+            <h2 id="attackCount">1250</h2>
 
-    <div id="scanLogs"></div>
+            <p>Blocked Attacks</p>
 
-</section>
-<section class="box">
+        </div>
 
-    <h2><h2>Threat Intelligence Lookup</h2></h2>
+        <div class="card">
 
-    <input type="text"
-    id="ipInput"
-    placeholder="Enter IP Address">
+            <h2>98%</h2>
 
-    <button onclick="trackIP()">
-        Track IP
-    </button>
+            <p>System Security</p>
 
-    <p id="ipResult"></p>
+        </div>
 
-</section>
+        <div class="card">
+
+            <h2 id="time"></h2>
+
+            <p>Current Time</p>
+
+        </div>
+
+    </section>
+
+    <!-- Chart -->
+    <section class="box">
+
+        <h2>Live Cyber Attack Statistics</h2>
+
+        <div style="width:100%; max-width:900px; margin:auto;">
+
+            <canvas id="myChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <!-- Threat Monitoring -->
+    <section class="box">
+
+        <h2>Threat Monitoring</h2>
+
+        <h3 id="threatLevel">
+
+            Threat Level: LOW
+
+        </h3>
+
+        <div id="scanLogs"></div>
+
+    </section>
+
+    <!-- Threat Intelligence -->
+    <section class="box">
+
+        <h2>Threat Intelligence Lookup</h2>
+
+        <input type="text"
+        id="ipInput"
+        placeholder="Enter Domain or IP">
+
+        <button onclick="trackIP()">
+
+            Analyze Domain
+
+        </button>
+
+        <p id="ipResult"></p>
+
+    </section>
 
     <!-- Password Checker -->
-    <section class="box" id="password-section">
+    <section class="box"
+    id="password-section">
+
         <h2>Password Strength Checker</h2>
 
-        <input type="password" id="password" placeholder="Enter Password">
+        <input type="password"
+        id="password"
+        placeholder="Enter Password">
 
-        <button onclick="checkPassword()">Check Strength</button>
+        <button onclick="checkPassword()">
+
+            Check Strength
+
+        </button>
 
         <p id="passwordResult"></p>
+
         <p id="passwordSuggestions"></p>
+
     </section>
 
     <!-- URL Checker -->
-    <section class="box" id="url-section">
+    <section class="box"
+    id="url-section">
+
         <h2>Phishing URL Detector</h2>
 
-        <input type="text" id="url" placeholder="Enter URL">
+        <input type="text"
+        id="url"
+        placeholder="Enter URL">
 
-        <button onclick="checkURL()">Check URL</button>
+        <button onclick="checkURL()">
+
+            Check URL
+
+        </button>
 
         <p id="urlResult"></p>
+
     </section>
 
-    <!-- Security Tips -->
-    <section class="box" id="tips-section">
+    <!-- Tips -->
+    <section class="box"
+    id="tips-section">
+
         <h2>Cyber Security Tips</h2>
 
-        <button onclick="showTip()">Generate Tip</button>
+        <button onclick="showTip()">
+
+            Generate Tip
+
+        </button>
 
         <p id="tipResult"></p>
+
     </section>
 
     <!-- Awareness -->
-    <section class="box" id="awareness-section">
+    <section class="box"
+    id="awareness-section">
 
-    <h2>Cyber Security Awareness</h2>
+        <h2>Cyber Security Awareness</h2>
 
-    <!-- Phishing -->
-    <div class="awareness-card">
+        <div class="awareness-card">
 
-        <h3>🎣 Phishing Attacks</h3>
+            <h3>🎣 Phishing Attacks</h3>
+
+            <p>
+
+                Phishing attacks are fake websites
+                or emails designed to steal user
+                credentials and sensitive data.
+
+            </p>
+
+            <a href="https://www.kaspersky.com/resource-center/threats/phishing"
+            target="_blank"
+            class="learn-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+        <div class="awareness-card">
+
+            <h3>🦠 Malware</h3>
+
+            <p>
+
+                Malware is harmful software created
+                to damage systems or steal user data.
+
+            </p>
+
+            <a href="https://www.cisco.com/site/us/en/learn/topics/security/what-is-malware.html"
+            target="_blank"
+            class="learn-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+        <div class="awareness-card">
+
+            <h3>🌐 DDoS Attacks</h3>
+
+            <p>
+
+                DDoS attacks overload servers with
+                massive traffic to disrupt services.
+
+            </p>
+
+            <a href="https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/"
+            target="_blank"
+            class="learn-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+        <div class="awareness-card">
+
+            <h3>💉 SQL Injection</h3>
+
+            <p>
+
+                SQL Injection manipulates databases
+                using malicious SQL queries.
+
+            </p>
+
+            <a href="https://owasp.org/www-community/attacks/SQL_Injection"
+            target="_blank"
+            class="learn-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+        <div class="awareness-card">
+
+            <h3>👨‍💻 Social Engineering</h3>
+
+            <p>
+
+                Social engineering tricks users into
+                revealing confidential information.
+
+            </p>
+
+            <a href="https://www.ibm.com/topics/social-engineering"
+            target="_blank"
+            class="learn-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="box">
+
+        <h2>About Cyber Shield</h2>
 
         <p>
 
-            Phishing attacks are fake websites or
-            emails designed to steal user credentials,
-            banking information, and sensitive data
-            by pretending to be trusted platforms.
+            Cyber Shield is a cybersecurity
+            awareness and threat detection platform
+            developed using Flask, HTML, CSS,
+            JavaScript, and external APIs.
+
+            The platform helps users analyze
+            suspicious URLs, evaluate password
+            strength, investigate domains/IPs,
+            and monitor cyber threats using
+            an interactive dashboard.
 
         </p>
 
-        <a href="https://www.kaspersky.com/resource-center/threats/phishing"
-        target="_blank"
-        class="learn-btn">
+        <h3 class="creator">
 
-            Learn More
+            Developed By: Lokesh
 
-        </a>
+        </h3>
 
-    </div>
+    </section>
 
-    <!-- Malware -->
-    <div class="awareness-card">
-
-        <h3>🦠 Malware</h3>
-
-        <p>
-
-            Malware is harmful software created to
-            damage systems, spy on users, steal data,
-            or gain unauthorized access to devices
-            and networks.
-
-        </p>
-
-        <a href="https://www.cisco.com/site/us/en/learn/topics/security/what-is-malware.html"
-        target="_blank"
-        class="learn-btn">
-
-            Learn More
-
-        </a>
-
-    </div>
-
-    <!-- DDoS -->
-    <div class="awareness-card">
-
-        <h3>🌐 DDoS Attacks</h3>
-
-        <p>
-
-            Distributed Denial of Service attacks
-            overload servers with huge traffic volumes,
-            making websites or services unavailable
-            for legitimate users.
-
-        </p>
-
-        <a href="https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/"
-        target="_blank"
-        class="learn-btn">
-
-            Learn More
-
-        </a>
-
-    </div>
-
-    <!-- SQL Injection -->
-    <div class="awareness-card">
-
-        <h3>💉 SQL Injection</h3>
-
-        <p>
-
-            SQL Injection is a web attack where
-            malicious SQL queries are inserted into
-            vulnerable applications to access or
-            manipulate databases.
-
-        </p>
-
-        <a href="https://owasp.org/www-community/attacks/SQL_Injection"
-        target="_blank"
-        class="learn-btn">
-
-            Learn More
-
-        </a>
-
-    </div>
-
-    <!-- Social Engineering -->
-    <div class="awareness-card">
-
-        <h3>👨‍💻 Social Engineering</h3>
-
-        <p>
-
-            Social engineering attacks manipulate
-            people psychologically to reveal sensitive
-            information such as passwords, OTPs,
-            or confidential company data.
-
-        </p>
-
-        <a href="https://www.ibm.com/topics/social-engineering"
-        target="_blank"
-        class="learn-btn">
-
-            Learn More
-
-        </a>
-
-    </div>
-
-</section>
-
-    <h2>About Cyber Shield</h2>
-
-    <p>
-
-        Cyber Shield is a web-based cybersecurity
-        awareness and threat detection platform
-        developed using Flask, HTML, CSS,
-        JavaScript, and external APIs.
-
-        The system helps users analyze suspicious
-        URLs, evaluate password strength,
-        investigate domains/IPs, and monitor
-        cyber threats through an interactive dashboard.
-
-    </p>
-    <h3 class="creator">
-    Developed By: Lokesh 
-</h3>
-
-</section>
+    <!-- Footer -->
     <footer>
-    <p>© 2026 Cyber Shield | Final Year Project</p>
-</footer>
-   
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <p>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            © 2026 Cyber Shield |
+            Final Year Project
 
-<script>
+        </p>
 
-const ctx = document.getElementById('myChart');
+    </footer>
 
-let dashboardData = {
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    safe: 0,
-    suspicious: 0,
-    investigations: 0
-};
+    <script>
 
-const cyberChart = new Chart(ctx, {
+        let dashboardData = {
 
-    type: 'bar',
+            safe: 0,
+            suspicious: 0,
+            investigations: 0
+        };
 
-    data: {
+        const ctx =
+        document.getElementById('myChart');
 
-        labels: [
-            'Safe URLs',
-            'Threats Detected',
-            'IP Investigations'
-        ],
+        const cyberChart = new Chart(ctx, {
 
-        datasets: [{
+            type: 'bar',
 
-            label: 'Cyber Dashboard',
+            data: {
 
-            data: [
-                dashboardData.safe,
-                dashboardData.suspicious,
-                dashboardData.investigations
-            ],
+                labels: [
 
-            backgroundColor: [
-                '#22c55e',
-                '#ef4444',
-                '#3b82f6'
-            ],
+                    'Safe URLs',
 
-            borderWidth: 1
-        }]
-    },
+                    'Threats Detected',
 
-    options: {
+                    'IP Investigations'
+                ],
 
-        responsive: true,
+                datasets: [{
 
-        plugins: {
+                    label: 'Cyber Dashboard',
 
-            legend: {
+                    data: [
 
-                labels: {
+                        dashboardData.safe,
 
-                    color: 'white'
-                }
-            }
-        },
+                        dashboardData.suspicious,
 
-        scales: {
+                        dashboardData.investigations
+                    ],
 
-            x: {
+                    backgroundColor: [
 
-                ticks: {
+                        '#22c55e',
 
-                    color: 'white'
-                }
+                        '#ef4444',
+
+                        '#3b82f6'
+                    ],
+
+                    borderWidth: 1
+                }]
             },
 
-            y: {
+            options: {
 
-                ticks: {
+                responsive: true,
 
-                    color: 'white'
+                plugins: {
+
+                    legend: {
+
+                        labels: {
+
+                            color: 'white'
+                        }
+                    }
+                },
+
+                scales: {
+
+                    x: {
+
+                        ticks: {
+
+                            color: 'white'
+                        }
+                    },
+
+                    y: {
+
+                        ticks: {
+
+                            color: 'white'
+                        }
+                    }
                 }
             }
+        });
+
+        function updateChart(){
+
+            if(typeof cyberChart !== "undefined"){
+
+                cyberChart.data.datasets[0].data = [
+
+                    dashboardData.safe,
+
+                    dashboardData.suspicious,
+
+                    dashboardData.investigations
+                ];
+
+                cyberChart.update();
+            }
         }
-    }
-});
 
-function updateChart(){
+    </script>
 
-    cyberChart.data.datasets[0].data = [
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
-        dashboardData.safe,
-
-        dashboardData.suspicious,
-
-        dashboardData.investigations
-    ];
-
-    cyberChart.update();
-}
-
-</script>
-<script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

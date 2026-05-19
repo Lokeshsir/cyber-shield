@@ -1,10 +1,3 @@
-let dashboardData = {
-
-    safe: 0,
-    suspicious: 0,
-    investigations: 0
-};
-function updateChart(){}
 let threatScore = 0;
 
 // Password Generator
@@ -177,12 +170,16 @@ function showTip() {
     <div class="tip-card">
 
         <h3>
+
             ${randomTip.icon}
             ${randomTip.title}
+
         </h3>
 
         <p>
+
             ${randomTip.text}
+
         </p>
 
     </div>
@@ -201,27 +198,6 @@ function updateTime(){
 setInterval(updateTime,1000);
 
 updateTime();
-
-// Typing Effect
-let text =
-"Cyber Security Threat Detection System";
-
-let index = 0;
-
-function typeEffect(){
-
-    if(index < text.length){
-
-        document.getElementById("typing-text").innerHTML +=
-        text.charAt(index);
-
-        index++;
-
-        setTimeout(typeEffect,100);
-    }
-}
-
-typeEffect();
 
 // Timestamp
 function getTimeStamp(){
@@ -257,7 +233,9 @@ function checkURL() {
         "google.com",
         "microsoft.com",
         "amazon.com",
-        "github.com"
+        "github.com",
+        "openai.com",
+        "netflix.com"
     ];
 
     let isPhishing = false;
@@ -316,7 +294,7 @@ function checkURL() {
             "red";
         }
 
-        else if(threatScore >= 1){
+        else{
 
             document.getElementById("threatLevel").innerHTML =
             "Threat Level: MEDIUM";
@@ -329,9 +307,14 @@ function checkURL() {
 
         `
         <div class="log-entry">
-        [${getTimeStamp()}]
-        ⚠ Suspicious URL Detected:
-        ${url}
+
+            [${getTimeStamp()}]
+
+            <br>
+
+            ⚠ Suspicious URL Detected:
+            ${url}
+
         </div>
         `;
 
@@ -365,9 +348,14 @@ function checkURL() {
 
         `
         <div class="log-entry">
-        [${getTimeStamp()}]
-        ✅ Safe URL Checked:
-        ${url}
+
+            [${getTimeStamp()}]
+
+            <br>
+
+            ✅ Safe URL Checked:
+            ${url}
+
         </div>
         `;
 
@@ -375,7 +363,7 @@ function checkURL() {
     }
 }
 
-// IP Tracker
+// Threat Intelligence Lookup
 async function trackIP(){
 
     let input =
@@ -420,46 +408,65 @@ async function trackIP(){
         }
     }
 
-    let response =
-    await fetch(`https://ipapi.co/${query}/json/`);
+    try{
 
-    let data =
-    await response.json();
+        let response =
+        await fetch(`https://ipapi.co/${query}/json/`);
 
-    document.getElementById("ipResult").innerHTML =
+        let data =
+        await response.json();
 
-    `
-    <strong>Domain/IP:</strong> ${input} <br>
+        document.getElementById("ipResult").innerHTML =
 
-    <strong>Resolved IP:</strong> ${query} <br>
+        `
+        <strong>Domain/IP:</strong> ${input} <br>
 
-    <strong>Country:</strong> ${data.country_name} <br>
+        <strong>Resolved IP:</strong> ${query} <br>
 
-    <strong>City:</strong> ${data.city} <br>
+        <strong>Country:</strong> ${data.country_name} <br>
 
-    <strong>Region:</strong> ${data.region} <br>
+        <strong>City:</strong> ${data.city} <br>
 
-    <strong>Timezone:</strong> ${data.timezone}
-    `;
+        <strong>Region:</strong> ${data.region} <br>
 
-    dashboardData.investigations++;
+        <strong>Timezone:</strong> ${data.timezone}
+        `;
 
-    document.getElementById("scanLogs").innerHTML +=
+        dashboardData.investigations++;
 
-    `
-    <div class="log-entry">
-    [${getTimeStamp()}]
-    🌐 IP Investigation Performed:
-    ${input}
-    </div>
-    `;
+        document.getElementById("scanLogs").innerHTML +=
 
-    updateChart();
+        `
+        <div class="log-entry">
+
+            [${getTimeStamp()}]
+
+            <br>
+
+            🌐 Threat Intelligence Lookup:
+            ${input}
+
+        </div>
+        `;
+
+        updateChart();
+    }
+
+    catch{
+
+        document.getElementById("ipResult").innerHTML =
+        "⚠ Unable to fetch IP details.";
+    }
 }
 
 // Loader
 window.addEventListener("load", function(){
 
-    document.getElementById("loader").style.display =
-    "none";
+    let loader =
+    document.getElementById("loader");
+
+    if(loader){
+
+        loader.style.display = "none";
+    }
 });
