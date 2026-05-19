@@ -1,3 +1,10 @@
+let dashboardData = {
+
+    safe: 0,
+    suspicious: 0,
+    investigations: 0
+};
+function updateChart(){}
 let threatScore = 0;
 
 // Password Generator
